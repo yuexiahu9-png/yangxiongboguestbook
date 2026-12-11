@@ -135,7 +135,7 @@ GitHub Pages에는 `config.json`을 올리지 않습니다. 따라서 공개 사
 | --- | --- | --- | --- |
 | 작성 | `POST /rest/v1/guestbook` | 통과, HTTP 201, 번호 116 | `screenshots/local-guestbook-created-116.png` |
 | 목록 | `GET ...&order=id.desc` | 통과, 기존 글과 새 글이 함께 표시 | `screenshots/local-guestbook-created-116.png` |
-| 새로고침 후 확인 | `GET ...` | 통과, #116가 그대로 표시 | `screenshots/local-guestbook-reloaded-116.png` |
+| 새로고침 후 확인 | `GET ...` | 통과, #116이 그대로 표시 | `screenshots/local-guestbook-reloaded-116.png` |
 | 수정 | `PATCH ...&id=eq.116` | 통과, HTTP 200, `[수정됨] ...` 반영 | `screenshots/local-guestbook-edited-116.png` |
 | 삭제 | `DELETE ...&id=eq.116` | 통과, HTTP 200, 확인 문구 표시 | `screenshots/local-guestbook-deleted-116.png` |
 | 삭제 후 번호 조회 | `GET ...&id=eq.116` | 통과, `[]` 표시 | `screenshots/local-guestbook-deleted-116.png` |
@@ -150,15 +150,15 @@ GitHub Pages에는 `config.json`을 올리지 않습니다. 따라서 공개 사
 
 ![다크 모드와 클릭 3회](screenshots/pages-375-counter.png)
 
-2. **새 글과 번호** — localhost에서 새 글을 작성해 접수 안내에 `#116`가 표시되고, 최근 글 목록에도 #116가 나타난 상태입니다.
+2. **새 글과 번호** — localhost에서 새 글을 작성해 접수 안내에 `#116`가 표시되고, 최근 글 목록에도 #116이 나타난 상태입니다.
 
-![새 글 #116와 접수 안내](screenshots/local-guestbook-created-116.png)
+![새 글 #116과 접수 안내](screenshots/local-guestbook-created-116.png)
 
 3. **삭제 후 같은 번호 조회** — #116를 삭제한 뒤 같은 번호를 조회해 결과가 `[]`로 표시된 상태입니다.
 
 ![#116 삭제 후 원 번호 조회 결과 []](screenshots/local-guestbook-deleted-116.png)
 
-> 위 이미지는 2026-12-11에 Chrome과 Playwright로 캡처했습니다. 테스트용 #116는 촬영 후 삭제했으며, 기존 글은 수정하지 않았습니다.
+> 위 이미지는 2026-12-11에 Chrome과 Playwright로 캡처했습니다. 테스트용 #116은 촬영 후 삭제했으며, 기존 글은 수정하지 않았습니다.
 
 ### 레이아웃 증거
 

@@ -1,0 +1,92 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>소개 · YANGXIONGBO의 방명록</title>
+  <link rel="icon" href="data:,">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('guestbook-theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <header class="w3-bar w3-teal site-header">
+    <a class="w3-bar-item w3-button brand" href="index.html">YANGXIONGBO의 방명록</a>
+    <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+      <a class="w3-bar-item w3-button" href="index.html">홈</a>
+      <a class="w3-bar-item w3-button" href="about.html" aria-current="page">소개</a>
+      <a class="w3-bar-item w3-button" href="guestbook.html">방명록</a>
+      <button class="w3-bar-item w3-button" id="theme-toggle" type="button" aria-pressed="false">🌙 다크 모드</button>
+    </nav>
+    <button class="w3-bar-item w3-button w3-right nav-toggle" id="nav-toggle" type="button"
+            aria-expanded="false" aria-controls="site-nav">☰ 메뉴</button>
+  </header>
+
+  <main class="w3-content w3-padding w3-padding-32" style="max-width:900px">
+    <h1>소개</h1>
+    <p class="w3-large">웹 프로그래밍을 배우며 만든 개인 방명록 사이트입니다.</p>
+
+    <div class="w3-row-padding w3-margin-top">
+      <div class="w3-col m4 w3-margin-bottom">
+        <section class="w3-card w3-padding">
+          <h2 class="w3-large">YANGXIONGBO</h2>
+          <p>학번 120242847</p>
+          <p>웹 프로그래밍 수강생</p>
+          <p class="w3-text-grey">HTML · CSS · JavaScript</p>
+        </section>
+      </div>
+
+      <div class="w3-col m8 w3-margin-bottom">
+        <section class="w3-card w3-padding">
+          <h2 class="w3-large">안녕하세요</h2>
+          <p>
+            평소 게임과 음악, 책을 좋아합니다. 이번 학기에는 웹 페이지를 직접 만들면서
+            화면 구조와 사용자 입력, 서버와 주고받는 데이터에 대해 배웠습니다.
+          </p>
+          <p>
+            이 사이트는 그 기록을 남기기 위해 만든 세 페이지짜리 웹사이트입니다.
+            홈에서는 인사말, 테마, 클릭 카운터를 바꿀 수 있고, 방명록에서는 글을 남기고
+            수정하거나 삭제할 수 있습니다.
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <h2>좋아하는 것</h2>
+    <ul class="w3-ul w3-card">
+      <li><strong>게임</strong> — 친구들과 함께 즐기는 게임을 좋아합니다.</li>
+      <li><strong>음악</strong> — 공부할 때 늘 음악을 틀어 놓습니다.</li>
+      <li><strong>독서</strong> — 짧은 글이라도 매일 조금씩 읽으려고 합니다.</li>
+    </ul>
+
+    <h2>이번 학기 기록</h2>
+    <ul class="w3-ul w3-card">
+      <li>HTML로 페이지의 구조 만들기</li>
+      <li>CSS로 화면 크기에 따라 달라지는 레이아웃 만들기</li>
+      <li>JavaScript로 메뉴, 테마, 인사말, 카운터 조작하기</li>
+      <li>REST API로 방명록 글 작성·조회·수정·삭제하기</li>
+      <li>GitHub Pages로 사이트 배포하기</li>
+    </ul>
+
+    <p class="w3-margin-top">
+      <a class="w3-button w3-teal" href="guestbook.html">방명록 남기러 가기</a>
+      <a class="w3-button w3-border" href="index.html">홈으로</a>
+    </p>
+  </main>
+
+  <footer class="w3-center w3-padding-32 w3-text-grey">
+    <p>© 2026 YANGXIONGBO · HTML / CSS / JavaScript</p>
+  </footer>
+</body>
+</html>

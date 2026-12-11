@@ -1,0 +1,6 @@
+config.json
+.DS_Store
+Thumbs.db
+node_modules/
+screenshots/*.tmp
+demo/*.webm

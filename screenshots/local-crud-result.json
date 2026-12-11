@@ -1,0 +1,80 @@
+{
+  "base": "http://localhost:8000",
+  "checks": {
+    "greeting": {
+      "defaultText": "이곳은 HTML, CSS, JavaScript로 만든 작은 방명록입니다. 편하게 둘러보고 한 줄 남겨 주세요.",
+      "changedText": "안녕하세요! 오늘도 반갑습니다.",
+      "persistedAfterReload": true
+    },
+    "theme": {
+      "changedTo": "dark",
+      "persistedAfterReload": true
+    },
+    "counter": {
+      "afterTwoClicks": 2,
+      "persistedAfterReload": true
+    },
+    "mobileMenu": {
+      "collapsedHeaderHeight": 48,
+      "openHeaderHeight": 193.5,
+      "toggleVisible": true,
+      "navHiddenBefore": true,
+      "navVisibleAfter": true
+    },
+    "pages": {
+      "about": "http://localhost:8000/about.html",
+      "guestbook": "http://localhost:8000/guestbook.html",
+      "home": "http://localhost:8000/"
+    },
+    "create": {
+      "id": 115,
+      "requestStatus": 201,
+      "row": {
+        "id": 115,
+        "name": "YANGXIONGBO",
+        "message": "[테스트] 방명록 CRUD 20261211090051",
+        "created_at": "2026-12-11T09:00:53.163104+00:00"
+      },
+      "beforeCount": 7,
+      "onlyOwnEntryHasActions": true
+    },
+    "reload": {
+      "id": 115,
+      "visible": true,
+      "ownActionsVisible": true
+    },
+    "queryBeforeEdit": {
+      "count": 1,
+      "id": 115
+    },
+    "edit": {
+      "id": 115,
+      "requestStatus": 200,
+      "row": {
+        "id": 115,
+        "message": "[수정됨] 방명록 CRUD 20261211090051"
+      },
+      "editedText": "[수정됨] 방명록 CRUD 20261211090051"
+    },
+    "delete": {
+      "id": 115,
+      "requestStatus": 200,
+      "confirmText": "#115번 글을 삭제할까요? 삭제한 글은 되돌릴 수 없습니다.",
+      "deletedRow": {
+        "id": 115,
+        "book_id": "student01",
+        "name": "YANGXIONGBO",
+        "message": "[수정됨] 방명록 CRUD 20261211090051",
+        "created_at": "2026-12-11T09:00:53.163104+00:00"
+      },
+      "queryAfterDelete": []
+    },
+    "directApiAfterDelete": {
+      "status": 200,
+      "body": []
+    }
+  },
+  "errors": [],
+  "requests": [],
+  "status": "PASS"
+}

@@ -1,4 +1,4 @@
-﻿# YANGXIONGBO의 방명록
+# YANGXIONGBO의 방명록
 
 HTML, CSS, JavaScript로 만든 3페이지 방명록 웹사이트입니다.
 W3.CSS 기본 구조에 짙은 파랑 계열의 단색 팔레트를 적용했습니다.
@@ -15,9 +15,15 @@ GitHub Pages 공개 사이트와 localhost 실행을 모두 지원합니다.
 
 | 페이지 | 파일 | 내용 |
 | --- | --- | --- |
-| 홈 | `index.html` | 인사말 바꾸기, 다크 모드, 클릭 카운터 |
+| 홈 | `index.html` | 방명록 안내, 인사말 바꾸기, 다크 모드, 클릭 카운터 |
 | 소개 | `about.html` | 학번, 관심사, 이번 학기 기록 |
 | 방명록 | `guestbook.html` | 글 작성, 목록, 번호 조회, 수정, 삭제 |
+
+## 이번 버전의 레이아웃
+
+이전 두 버전의 3열 카드 배치와 다르게, 홈의 **방명록 카드를 한 줄 전체 폭으로 먼저** 배치했습니다.
+그 아래에 **다크 모드**와 **클릭 카운터**를 2열로 놓았습니다.
+따라서 방명록이 테마 전환 카드보다 앞에 오고, 375px에서는 방명록 → 다크 모드 → 클릭 카운터 순서로 세로로 쌓입니다.
 
 ## 주요 기능
 
@@ -75,8 +81,9 @@ GET    /rest/v1/guestbook?select=id,name,message,created_at&book_id=eq.<BOOK_ID>
 
 ## 코드 설명
 
-- **HTML (`index.html`, `about.html`, `guestbook.html`)**: 공통 헤더·푸터와 각 페이지 본문을 담은 정적 HTML입니다. 홈은 인사말·테마·카운터, 소개는 학번·관심사, 방명록은 작성 폼·목록·번호 조회를 담당합니다. 공통 헤더의 테마 초기화 스크립트를 CSS보다 먼저 실행해 새로고침할 때 밝은 화면이 잠깐 보이는 현상을 줄였습니다.
+- **HTML (`index.html`, `about.html`, `guestbook.html`)**: 공통 헤더·푸터와 각 페이지 본문을 담은 정적 HTML입니다. 홈은 방명록 안내 → 다크 모드 → 카운터 순서이고, 소개는 학번·관심사, 방명록은 작성 폼·목록·번호 조회를 담당합니다. 공통 헤더의 테마 초기화 스크립트를 CSS보다 먼저 실행해 새로고침할 때 밝은 화면이 잠깐 보이는 현상을 줄였습니다.
 - **CSS (`css/style.css`)**: W3.CSS 4.1.0 위에 필요한 규칙만 추가했습니다. 짙은 파랑 단색 팔레트(`#1f4e79`)와 옅은 회청색 배경을 쓰고, 700px 이하에서 메뉴를 접으며, 다크 모드 색상, 방명록 목록, 확인 대화상자, 키보드 포커스만 손봤습니다. 카드·버튼·입력창은 W3.CSS 기본 모양을 유지합니다.
+- **레이아웃**: 홈의 방명록 카드는 `w3-row` 안에서 `m8` 안내문 + `m4` 버튼으로 가로 배치하고, 그 아래 다크 모드·카운터를 `m6` 두 칸으로 나눴습니다. 375px에서는 모든 칸이 100%로 쌓입니다.
 - **공통 스크립트 (`js/site.js`)**: 테마(`guestbook-theme`), 인사말(`guestbook-greeting`), 클릭 수(`guestbook-click-count`)를 `localStorage`에 저장합니다. 모바일 메뉴의 `aria-expanded` 갱신·`Esc` 닫기·화면 크기 변경, 인사말 `<dialog>`의 저장/취소, 카운터 증감·초기화를 처리합니다.
 - **방명록 스크립트 (`js/guestbook.js`)**: `config.json`을 읽어 Supabase REST API를 호출합니다. 목록은 `book_id`로 수업 범위를 고정하고, 새 글은 POST, 수정은 PATCH, 삭제는 DELETE, 번호 조회는 `id` 조건 GET을 사용합니다. 서버가 준 문자열은 `textContent`로만 출력합니다.
 - **내 글 판별**: 서버에는 사용자 계정이 없으므로, 이 브라우저에서 만든 글 번호를 `guestbook-own-ids`에 저장합니다. 그 번호에만 `수정`·`삭제` 버튼과 `내 글` 표시를 붙여 다른 사람의 글을 건드리지 않습니다.
@@ -96,7 +103,7 @@ GitHub Pages에는 `config.json`을 올리지 않습니다. 따라서 공개 사
 
 1. **모바일 메뉴가 잘리던 문제**: W3.CSS의 `.w3-bar`에 `overflow: hidden`이 있어 절대 위치 드롭다운이 헤더 밖에서 잘렸습니다. 헤더를 `display: flex; overflow: visible`로 바꾸고, 700px 이하에서는 메뉴를 `position: static; flex-basis: 100%`로 본문 위에 펼쳐지게 했습니다.
 2. **데스크톱에 `☰ 메뉴`가 보이던 문제**: W3.CSS의 `.w3-bar .w3-button` 선택자가 `.nav-toggle`보다 우선했습니다. `.site-header .nav-toggle`로 범위를 좁혀 데스크톱에서는 `display: none`, 모바일에서만 보이게 했습니다.
-3. **375px에서 본문이 화면 끝에 붙던 문제**: `main`에 `w3-padding`을 적용하고 카드·입력창의 `box-sizing`을 확인해, 375px에서 `scrollWidth`가 정확히 375가 되도록 했습니다.
+3. **375px에서 긴 이름 때문에 가로 스크롤이 생기던 문제**: `YANGXIONGBO`가 이전 이름보다 길어 36px 제목이 375px 컨테이너를 넘었습니다. 700px 이하에서 `.greeting-panel h1`을 `clamp(22px, 7vw, 32px) !important`로 줄여 `scrollWidth`가 정확히 375가 되게 했습니다.
 4. **다크 모드에서 인사말 제목이 검게 보이던 문제**: W3.CSS의 `.w3-light-grey`가 `color: #000 !important`를 걸고 있었습니다. 다크 모드에서 `.w3-light-grey`의 배경과 글자색을 명시적으로 덮어써 밝은 회색 패널이 어두운 패널로 바뀌게 했습니다.
 5. **공개 Pages에서 `config.json` 404가 나던 문제**: `config.json`은 `.gitignore`로 제외되어 Pages에 없습니다. 호스트가 `localhost`/`127.0.0.1`이 아니면 설정을 읽지 않고, 노란 안내 패널과 비활성화된 버튼만 보여 주는 읽기 전용 시연 모드로 바꿨습니다. 이로써 콘솔 404와 공개 페이지의 의도하지 않은 데이터 접근을 막았습니다.
 6. **수정 직후 상태 문구가 사라지던 문제**: 수정 대화상자를 닫을 때 `currentEditId`를 초기화해서, 뒤이어 실행되는 상태 표시가 빈 값을 참조했습니다. 저장 직전에 수정한 번호를 `editedId`에 보관한 뒤 문구를 표시하도록 고쳤습니다.
@@ -113,26 +120,25 @@ GitHub Pages에는 `config.json`을 올리지 않습니다. 따라서 공개 사
 | --- | --- | --- |
 | 세 페이지 이동 (홈 → 소개 → 방명록) | 통과 | `screenshots/pages-375-home.png`, `pages-375-about.png`, `pages-375-guestbook.png` |
 | 375px에서 메뉴 접힘/펼침 | 통과 (접힘 48px, 펼침 193.5px) | `screenshots/pages-375-menu-collapsed.png`, `pages-375-menu-open.png` |
+| 가로 스크롤 없음 | 통과 (`scrollWidth` 375) | `screenshots/pages-test-result.json` |
 | 인사말 바꾸기 | 통과, 새로고침 후 유지 | `screenshots/pages-375-greeting.png` |
 | 다크 모드 전환 | 통과, 새로고침 후 유지 | `screenshots/pages-375-dark.png` |
 | 클릭 카운터 | 통과 (3회, 새로고침 후 3 유지) | `screenshots/pages-375-counter.png` |
 
 공개 Pages의 방명록 페이지는 `config.json`을 배포하지 않으므로 읽기·쓰기를 호출하지 않고, 노란 안내 패널과 비활성화된 버튼만 보여 줍니다. 이 동작도 자동 테스트로 확인했습니다(`screenshots/pages-test-result.json`).
 
-시연 영상(22초, 375px): [`screenshots/pages-demo.mp4`](screenshots/pages-demo.mp4)
-
 ### 2. localhost 방명록 CRUD
 
-테스트에서 만든 글 번호: **#108**. 테스트 후 삭제하여 데이터에 남기지 않았습니다. 다른 사람의 글은 수정·삭제하지 않았습니다.
+테스트에서 만든 글 번호: **#115**. 테스트 후 삭제하여 데이터에 남기지 않았습니다. 다른 사람의 글은 수정·삭제하지 않았습니다.
 
 | 단계 | 요청 | 결과 | 증거 |
 | --- | --- | --- | --- |
-| 작성 | `POST /rest/v1/guestbook` | 통과, HTTP 201, 번호 108 | `screenshots/local-guestbook-created-108.png` |
-| 목록 | `GET ...&order=id.desc` | 통과, 4개 표시(기존 3 + 새 글) | `screenshots/local-guestbook-created-108.png` |
-| 새로고침 후 확인 | `GET ...` | 통과, #108이 그대로 표시 | `screenshots/local-guestbook-reloaded-108.png` |
-| 수정 | `PATCH ...&id=eq.108` | 통과, HTTP 200, `[수정됨] ...` 반영 | `screenshots/local-guestbook-edited-108.png` |
-| 삭제 | `DELETE ...&id=eq.108` | 통과, HTTP 200, 확인 문구 표시 | `screenshots/local-guestbook-deleted-108.png` |
-| 삭제 후 번호 조회 | `GET ...&id=eq.108` | 통과, `[]` 표시 | `screenshots/local-guestbook-deleted-108.png` |
+| 작성 | `POST /rest/v1/guestbook` | 통과, HTTP 201, 번호 115 | `screenshots/local-guestbook-created-115.png` |
+| 목록 | `GET ...&order=id.desc` | 통과, 기존 글과 새 글이 함께 표시 | `screenshots/local-guestbook-created-115.png` |
+| 새로고침 후 확인 | `GET ...` | 통과, #115가 그대로 표시 | `screenshots/local-guestbook-reloaded-115.png` |
+| 수정 | `PATCH ...&id=eq.115` | 통과, HTTP 200, `[수정됨] ...` 반영 | `screenshots/local-guestbook-edited-115.png` |
+| 삭제 | `DELETE ...&id=eq.115` | 통과, HTTP 200, 확인 문구 표시 | `screenshots/local-guestbook-deleted-115.png` |
+| 삭제 후 번호 조회 | `GET ...&id=eq.115` | 통과, `[]` 표시 | `screenshots/local-guestbook-deleted-115.png` |
 
 전체 실행 결과는 `screenshots/local-crud-result.json`에 저장되어 있습니다. 콘솔 오류와 실패한 요청은 없었습니다.
 
@@ -144,15 +150,21 @@ GitHub Pages에는 `config.json`을 올리지 않습니다. 따라서 공개 사
 
 ![다크 모드와 클릭 3회](screenshots/pages-375-counter.png)
 
-2. **새 글과 번호** — localhost에서 새 글을 작성해 접수 안내에 `#108`이 표시되고, 최근 글 목록에도 #108이 나타난 상태입니다.
+2. **새 글과 번호** — localhost에서 새 글을 작성해 접수 안내에 `#115`가 표시되고, 최근 글 목록에도 #115가 나타난 상태입니다.
 
-![새 글 #108과 접수 안내](screenshots/local-guestbook-created-108.png)
+![새 글 #115와 접수 안내](screenshots/local-guestbook-created-115.png)
 
-3. **삭제 후 같은 번호 조회** — #108을 삭제한 뒤 같은 번호를 조회해 결과가 `[]`로 표시된 상태입니다.
+3. **삭제 후 같은 번호 조회** — #115를 삭제한 뒤 같은 번호를 조회해 결과가 `[]`로 표시된 상태입니다.
 
-![#108 삭제 후 원 번호 조회 결과 []](screenshots/local-guestbook-deleted-108.png)
+![#115 삭제 후 원 번호 조회 결과 []](screenshots/local-guestbook-deleted-115.png)
 
-> 위 이미지는 2026-12-11에 Chrome과 Playwright로 캡처했습니다. 테스트용 #108은 촬영 후 삭제했으며, 기존 글 #63·#68·#69는 수정하지 않았습니다.
+> 위 이미지는 2026-12-11에 Chrome과 Playwright로 캡처했습니다. 테스트용 #115는 촬영 후 삭제했으며, 기존 글은 수정하지 않았습니다.
+
+### 레이아웃 증거
+
+- 데스크톱 밝은 화면: `screenshots/local-home-light.png`
+- 데스크톱 어두운 화면: `screenshots/pages-desktop-home.png`
+- 375px 메뉴 접힘/펼침: `screenshots/pages-375-menu-collapsed.png`, `screenshots/pages-375-menu-open.png`
 
 ## 파일 구조
 

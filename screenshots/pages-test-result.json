@@ -1,0 +1,44 @@
+{
+  "base": "https://yuexiahu9-png.github.io/yangxiongboguestbook/",
+  "checks": {
+    "home": {
+      "title": "YANGXIONGBO의 방명록",
+      "viewport": 375,
+      "scrollWidth": 375
+    },
+    "menuCollapsed": {
+      "toggleVisible": true,
+      "navVisible": false
+    },
+    "menuOpen": {
+      "headerHeight": 193.5,
+      "navVisible": true
+    },
+    "about": {
+      "title": "소개 · YANGXIONGBO의 방명록",
+      "h1": "소개"
+    },
+    "guestbook": {
+      "title": "방명록 · YANGXIONGBO의 방명록",
+      "previewNotice": "이 공개 페이지는 화면 시연용입니다. 글 작성·수정·삭제는 localhost에서 실행합니다.",
+      "createDisabled": true
+    },
+    "greeting": {
+      "changedText": "안녕하세요! GitHub Pages에서 인사말을 바꿨습니다."
+    },
+    "theme": {
+      "theme": "dark"
+    },
+    "counter": {
+      "clicks": 3,
+      "value": 3
+    },
+    "persistence": {
+      "greeting": true,
+      "theme": true,
+      "counter": true
+    }
+  },
+  "errors": [],
+  "status": "PASS"
+}

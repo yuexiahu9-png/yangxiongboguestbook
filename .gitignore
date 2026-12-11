@@ -4,3 +4,4 @@ Thumbs.db
 node_modules/
 screenshots/*.tmp
 demo/*.webm
+*.zip

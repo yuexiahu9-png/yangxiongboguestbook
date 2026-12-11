@@ -27,45 +27,45 @@
       "home": "http://localhost:8000/"
     },
     "create": {
-      "id": 115,
+      "id": 116,
       "requestStatus": 201,
       "row": {
-        "id": 115,
+        "id": 116,
         "name": "YANGXIONGBO",
-        "message": "[테스트] 방명록 CRUD 20261211090051",
-        "created_at": "2026-12-11T09:00:53.163104+00:00"
+        "message": "[테스트] 방명록 CRUD 20261211091305",
+        "created_at": "2026-12-11T09:13:07.187218+00:00"
       },
       "beforeCount": 7,
       "onlyOwnEntryHasActions": true
     },
     "reload": {
-      "id": 115,
+      "id": 116,
       "visible": true,
       "ownActionsVisible": true
     },
     "queryBeforeEdit": {
       "count": 1,
-      "id": 115
+      "id": 116
     },
     "edit": {
-      "id": 115,
+      "id": 116,
       "requestStatus": 200,
       "row": {
-        "id": 115,
-        "message": "[수정됨] 방명록 CRUD 20261211090051"
+        "id": 116,
+        "message": "[수정됨] 방명록 CRUD 20261211091305"
       },
-      "editedText": "[수정됨] 방명록 CRUD 20261211090051"
+      "editedText": "[수정됨] 방명록 CRUD 20261211091305"
     },
     "delete": {
-      "id": 115,
+      "id": 116,
       "requestStatus": 200,
-      "confirmText": "#115번 글을 삭제할까요? 삭제한 글은 되돌릴 수 없습니다.",
+      "confirmText": "#116번 글을 삭제할까요? 삭제한 글은 되돌릴 수 없습니다.",
       "deletedRow": {
-        "id": 115,
+        "id": 116,
         "book_id": "student01",
         "name": "YANGXIONGBO",
-        "message": "[수정됨] 방명록 CRUD 20261211090051",
-        "created_at": "2026-12-11T09:00:53.163104+00:00"
+        "message": "[수정됨] 방명록 CRUD 20261211091305",
+        "created_at": "2026-12-11T09:13:07.187218+00:00"
       },
       "queryAfterDelete": []
     },

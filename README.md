@@ -1,14 +1,14 @@
-# YANGXIONGBO의 방명록
+﻿# YANGXIONGBO의 방명록
 
 HTML, CSS, JavaScript로 만든 3페이지 방명록 웹사이트입니다.
-W3.CSS 기본 구조에 짙은 파랑 계열의 단색 팔레트를 적용했습니다.
+W3.CSS 기본 구조에 짙은 분홍 계열의 단색 팔레트를 적용했습니다.
 GitHub Pages 공개 사이트와 localhost 실행을 모두 지원합니다.
 
 ## 공개 주소
 
 - GitHub Pages: <https://yuexiahu9-png.github.io/yangxiongboguestbook/>
 - GitHub 저장소: <https://github.com/yuexiahu9-png/yangxiongboguestbook>
-- 배포 패키지(zip): <https://github.com/yuexiahu9-png/yangxiongboguestbook/releases/download/v1.0.0/yangxiongboguestbook.zip>
+- 배포 패키지(zip): <https://github.com/yuexiahu9-png/yangxiongboguestbook/releases/download/v1.1.0/yangxiongboguestbook.zip>
 - 로컬 주소: <http://localhost:8000/>
 
 ## 페이지
@@ -82,7 +82,7 @@ GET    /rest/v1/guestbook?select=id,name,message,created_at&book_id=eq.<BOOK_ID>
 ## 코드 설명
 
 - **HTML (`index.html`, `about.html`, `guestbook.html`)**: 공통 헤더·푸터와 각 페이지 본문을 담은 정적 HTML입니다. 홈은 방명록 안내 → 다크 모드 → 카운터 순서이고, 소개는 학번·관심사, 방명록은 작성 폼·목록·번호 조회를 담당합니다. 공통 헤더의 테마 초기화 스크립트를 CSS보다 먼저 실행해 새로고침할 때 밝은 화면이 잠깐 보이는 현상을 줄였습니다.
-- **CSS (`css/style.css`)**: W3.CSS 4.1.0 위에 필요한 규칙만 추가했습니다. 짙은 파랑 단색 팔레트(`#1f4e79`)와 옅은 회청색 배경을 쓰고, 700px 이하에서 메뉴를 접으며, 다크 모드 색상, 방명록 목록, 확인 대화상자, 키보드 포커스만 손봤습니다. 카드·버튼·입력창은 W3.CSS 기본 모양을 유지합니다.
+- **CSS (`css/style.css`)**: W3.CSS 4.1.0 위에 필요한 규칙만 추가했습니다. 짙은 분홍 단색 팔레트(`#c2185b`)와 옅은 분홍색 배경을 쓰고, 700px 이하에서 메뉴를 접으며, 다크 모드 색상, 방명록 목록, 확인 대화상자, 키보드 포커스만 손봤습니다. 카드·버튼·입력창은 W3.CSS 기본 모양을 유지합니다.
 - **레이아웃**: 홈의 방명록 카드는 `w3-row` 안에서 `m8` 안내문 + `m4` 버튼으로 가로 배치하고, 그 아래 다크 모드·카운터를 `m6` 두 칸으로 나눴습니다. 375px에서는 모든 칸이 100%로 쌓입니다.
 - **공통 스크립트 (`js/site.js`)**: 테마(`guestbook-theme`), 인사말(`guestbook-greeting`), 클릭 수(`guestbook-click-count`)를 `localStorage`에 저장합니다. 모바일 메뉴의 `aria-expanded` 갱신·`Esc` 닫기·화면 크기 변경, 인사말 `<dialog>`의 저장/취소, 카운터 증감·초기화를 처리합니다.
 - **방명록 스크립트 (`js/guestbook.js`)**: `config.json`을 읽어 Supabase REST API를 호출합니다. 목록은 `book_id`로 수업 범위를 고정하고, 새 글은 POST, 수정은 PATCH, 삭제는 DELETE, 번호 조회는 `id` 조건 GET을 사용합니다. 서버가 준 문자열은 `textContent`로만 출력합니다.
@@ -129,16 +129,16 @@ GitHub Pages에는 `config.json`을 올리지 않습니다. 따라서 공개 사
 
 ### 2. localhost 방명록 CRUD
 
-테스트에서 만든 글 번호: **#115**. 테스트 후 삭제하여 데이터에 남기지 않았습니다. 다른 사람의 글은 수정·삭제하지 않았습니다.
+테스트에서 만든 글 번호: **#116**. 테스트 후 삭제하여 데이터에 남기지 않았습니다. 다른 사람의 글은 수정·삭제하지 않았습니다.
 
 | 단계 | 요청 | 결과 | 증거 |
 | --- | --- | --- | --- |
-| 작성 | `POST /rest/v1/guestbook` | 통과, HTTP 201, 번호 115 | `screenshots/local-guestbook-created-115.png` |
-| 목록 | `GET ...&order=id.desc` | 통과, 기존 글과 새 글이 함께 표시 | `screenshots/local-guestbook-created-115.png` |
-| 새로고침 후 확인 | `GET ...` | 통과, #115가 그대로 표시 | `screenshots/local-guestbook-reloaded-115.png` |
-| 수정 | `PATCH ...&id=eq.115` | 통과, HTTP 200, `[수정됨] ...` 반영 | `screenshots/local-guestbook-edited-115.png` |
-| 삭제 | `DELETE ...&id=eq.115` | 통과, HTTP 200, 확인 문구 표시 | `screenshots/local-guestbook-deleted-115.png` |
-| 삭제 후 번호 조회 | `GET ...&id=eq.115` | 통과, `[]` 표시 | `screenshots/local-guestbook-deleted-115.png` |
+| 작성 | `POST /rest/v1/guestbook` | 통과, HTTP 201, 번호 116 | `screenshots/local-guestbook-created-116.png` |
+| 목록 | `GET ...&order=id.desc` | 통과, 기존 글과 새 글이 함께 표시 | `screenshots/local-guestbook-created-116.png` |
+| 새로고침 후 확인 | `GET ...` | 통과, #116가 그대로 표시 | `screenshots/local-guestbook-reloaded-116.png` |
+| 수정 | `PATCH ...&id=eq.116` | 통과, HTTP 200, `[수정됨] ...` 반영 | `screenshots/local-guestbook-edited-116.png` |
+| 삭제 | `DELETE ...&id=eq.116` | 통과, HTTP 200, 확인 문구 표시 | `screenshots/local-guestbook-deleted-116.png` |
+| 삭제 후 번호 조회 | `GET ...&id=eq.116` | 통과, `[]` 표시 | `screenshots/local-guestbook-deleted-116.png` |
 
 전체 실행 결과는 `screenshots/local-crud-result.json`에 저장되어 있습니다. 콘솔 오류와 실패한 요청은 없었습니다.
 
@@ -150,15 +150,15 @@ GitHub Pages에는 `config.json`을 올리지 않습니다. 따라서 공개 사
 
 ![다크 모드와 클릭 3회](screenshots/pages-375-counter.png)
 
-2. **새 글과 번호** — localhost에서 새 글을 작성해 접수 안내에 `#115`가 표시되고, 최근 글 목록에도 #115가 나타난 상태입니다.
+2. **새 글과 번호** — localhost에서 새 글을 작성해 접수 안내에 `#116`가 표시되고, 최근 글 목록에도 #116가 나타난 상태입니다.
 
-![새 글 #115와 접수 안내](screenshots/local-guestbook-created-115.png)
+![새 글 #116와 접수 안내](screenshots/local-guestbook-created-116.png)
 
-3. **삭제 후 같은 번호 조회** — #115를 삭제한 뒤 같은 번호를 조회해 결과가 `[]`로 표시된 상태입니다.
+3. **삭제 후 같은 번호 조회** — #116를 삭제한 뒤 같은 번호를 조회해 결과가 `[]`로 표시된 상태입니다.
 
-![#115 삭제 후 원 번호 조회 결과 []](screenshots/local-guestbook-deleted-115.png)
+![#116 삭제 후 원 번호 조회 결과 []](screenshots/local-guestbook-deleted-116.png)
 
-> 위 이미지는 2026-12-11에 Chrome과 Playwright로 캡처했습니다. 테스트용 #115는 촬영 후 삭제했으며, 기존 글은 수정하지 않았습니다.
+> 위 이미지는 2026-12-11에 Chrome과 Playwright로 캡처했습니다. 테스트용 #116는 촬영 후 삭제했으며, 기존 글은 수정하지 않았습니다.
 
 ### 레이아웃 증거
 

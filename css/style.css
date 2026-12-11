@@ -1,17 +1,19 @@
 :root {
   color-scheme: light;
-  --primary: #1f4e79;
-  --page-bg: #eef3f7;
+  --primary: #c2185b;
+  --page-bg: #fff5f8;
   --card-bg: #ffffff;
+  --panel-bg: #fce4ec;
   --text: #1b1b1b;
 }
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --primary: #2f6f9f;
-  --page-bg: #10161c;
-  --card-bg: #1c242c;
-  --text: #eeeeee;
+  --primary: #d81b60;
+  --page-bg: #1a1014;
+  --card-bg: #2a1820;
+  --panel-bg: #3a1d2a;
+  --text: #fce4ec;
 }
 
 [hidden] {
@@ -27,6 +29,10 @@ body {
 .w3-teal {
   background-color: var(--primary) !important;
   color: #ffffff !important;
+}
+
+.w3-light-grey {
+  background-color: var(--panel-bg) !important;
 }
 
 .site-header {
